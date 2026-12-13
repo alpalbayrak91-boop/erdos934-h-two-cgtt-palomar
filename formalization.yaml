@@ -1,0 +1,158 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 934: the Chung–Gyárfás–Tuza–Trotter bound for 2K2-free graphs of bounded degree"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of Erdos934.erdos_934.variants.h_two
+    from google-deepmind/formal-conjectures (tagged `research solved` there,
+    with a `sorry` body): for every d, h_2(d) ≤ (5/4)d² + 1, with equality for
+    every even d, where h_2(d) is the least m such that every graph of maximum
+    degree at most d with at least m edges contains two edges at distance at
+    least 2 (an induced 2K2). Equivalently, a 2K2-free graph of maximum degree
+    d has at most 5d²/4 edges, and the bound is attained by blowing up C_5 for
+    even d. This confirms the conjecture of Erdős and Nešetřil and of Bermond,
+    Bond, Paoli and Peyrat, proved by Chung, Gyárfás, Tuza and Trotter (1990).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C07"]
+
+sources:
+  - title: "The maximum number of edges in 2K2-free graphs of bounded degree"
+    authors:
+      - "Fan R. K. Chung"
+      - "András Gyárfás"
+      - "Zsolt Tuza"
+      - "William T. Trotter"
+    id: "doi:10.1016/0012-365X(90)90144-7"
+    type: "paper"
+    location: "Discrete Mathematics 81 (1990), 129-135"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Proves that a 2K2-free graph with maximum degree d has at most 5d²/4
+      edges, with equality for even d by the balanced blow-up of C_5. The Lean
+      proof follows a case analysis on the size of a maximum clique (at least
+      5, exactly 4, exactly 3, and the triangle-free bipartite and
+      non-bipartite cases) and constructs the C_5 blow-up for the lower
+      bound; it was written without line-by-line comparison to the paper.
+  - title: "Graphs and interconnection networks: diameter and vulnerability"
+    authors:
+      - "Jean-Claude Bermond"
+      - "Johny Bond"
+      - "Michel Paoli"
+      - "Claudine Peyrat"
+    id: "doi:10.1017/CBO9781107325548.002"
+    type: "paper"
+    location: "Surveys in Combinatorics (Southampton, 1983), LMS Lecture Note Ser. 82, Cambridge Univ. Press (1983), 1-30"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "One of the two independent sources of the conjecture h_2(d) ≤ (5/4)d² + 1."
+  - title: "Erdős Problem 934"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of erdosproblems.com"
+    id: "https://www.erdosproblems.com/934"
+    type: "other"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Problem statement, history and references for h_t(d)."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/ErdosProblems/934.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of Erdos934.HasFarEdges, Erdos934.h, the
+      API lemma h_le and the unproved target statement
+      erdos_934.variants.h_two.
+
+status:
+  scope: >-
+    Proved: Erdos934.erdos_934.variants.h_two, i.e. (∀ d, 4 * h 2 d ≤ 5 * d ^ 2 + 4)
+    ∧ (∀ d, Even d → 4 * h 2 d = 5 * d ^ 2 + 4). Not formalized: the other
+    h_t(d) results and conjectures in the same upstream file (h_1, h_3(3),
+    the general upper and lower bounds and the liminf statements).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos934.erdos_934.variants.h_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)", "Claude (Anthropic)"]
+      framework: "AlpLab Cloud Agent Hub, Google Antigravity, and Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean 4 proof against Mathlib, ported it to the
+        Lean module system on Lean v4.37.0-rc1 with narrow Mathlib imports,
+        and checked Solution against Challenge with lake comparator across
+        Lean's default kernel, NanoDa and con-ron. An independent agent re-ran
+        lake comparator in a clean project before submission. No human edited
+        the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures and to package
+        long proofs as standalone repositories with exact upstream statement
+        fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agents and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces HasFarEdges, h and the theorem statement
+    character-for-character from the upstream file at commit
+    8d74a57aadafa82413b97f04af34c2b363427eef, importing narrow Mathlib modules
+    instead of FormalConjecturesUtil. h is an infimum over a set of natural
+    numbers; the equality clause for even d (including d = 0, where h 2 0 = 1)
+    rules out the degenerate value sInf ∅ = 0, so the statement cannot be
+    satisfied by an empty set.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement and definitions compared with the upstream file by normalized
+    text. lake comparator from Lean v4.37.0-rc1 accepted Solution against
+    Challenge with Lean's default kernel, NanoDa and con-ron, permitting only
+    propext, Classical.choice and Quot.sound. No human line-by-line proof
+    review has been performed.
+
+alignment:
+  namespaces:
+    - "Erdos934"
+  statements:
+    - source: "Chung, Gyárfás, Tuza and Trotter (1990), as stated in FormalConjectures/ErdosProblems/934.lean"
+      lean: "Erdos934.erdos_934.variants.h_two"
+      module: "Solution"
+      status: "proved"
+      note: "Statement and definitions HasFarEdges, h identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Fan Chung, András Gyárfás, Zsolt Tuza and William T. Trotter;
+  Jean-Claude Bermond, Johny Bond, Michel Paoli and Claudine Peyrat; Paul Erdős
+  and Jaroslav Nešetřil; Thomas Bloom's erdosproblems.com;
+  google-deepmind/formal-conjectures for the target statement and definitions.
